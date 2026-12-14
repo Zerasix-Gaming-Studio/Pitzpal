@@ -1,0 +1,19 @@
+{% extends "home/base.html" %}
+{% load static %}
+
+{% block title %}Pitzpal | Every pit has a plan{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <img class="hero-logo" src="{% static 'home/pitzpal_logo.png' %}" alt="Pitzpal Mancala board logo">
+    <div class="hero-copy">
+        <p class="eyebrow">A home for Mancala traditions</p>
+        <h1>Every pit has a plan.</h1>
+        <p>Explore the strategy and regional traditions of Mancala with Pitzpal.</p>
+        <div class="actions">
+            <a class="button" href="{% url 'home:signup' %}">Create an account</a>
+            <a class="button button-secondary" href="{% url 'home:signin' %}">Sign in</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

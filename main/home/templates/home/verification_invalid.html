@@ -1,0 +1,11 @@
+{% extends "home/base.html" %}
+
+{% block title %}Verification link unavailable | Pitzpal{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <h1>Verification link unavailable</h1>
+    <p>This link is invalid or has expired. Please create an account again to request a new link.</p>
+    <a class="button" href="{% url 'home:signup' %}">Create an account</a>
+</section>
+{% endblock %}

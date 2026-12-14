@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="same-origin">
+    <title>{% block title %}Pitzpal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'home/site.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% if user.is_authenticated %}{% url 'home:dashboard' %}{% else %}{% url 'home:landing' %}{% endif %}" aria-label="Pitzpal home">
+            <img class="brand-logo" src="{% static 'home/pitzpal_logo.png' %}" alt="Pitzpal">
+        </a>
+        {% if user.is_authenticated %}
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="{% url 'home:dashboard' %}" {% if active_tab == "dashboard" %}aria-current="page"{% endif %}>Home</a>
+                <a href="{% url 'home:games' %}" {% if active_tab == "games" %}aria-current="page"{% endif %}>Games</a>
+                <a href="{% url 'home:statistics' %}" {% if active_tab == "statistics" %}aria-current="page"{% endif %}>Statistics</a>
+                <a href="{% url 'home:about_us' %}" {% if active_tab == "about_us" %}aria-current="page"{% endif %}>About Us</a>
+            </nav>
+            <div class="account">
+                <span class="user-avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+                <span class="username">{{ user.username }}</span>
+                <form method="post" action="{% url 'home:signout' %}">
+                    {% csrf_token %}
+                    <button class="link-button" type="submit">Sign out</button>
+                </form>
+            </div>
+        {% else %}
+            <nav class="main-nav" aria-label="Account navigation">
+                <a href="{% url 'home:signin' %}">Sign in</a>
+                <a class="button button-small" href="{% url 'home:signup' %}">Sign up</a>
+            </nav>
+        {% endif %}
+    </header>
+    <main class="content">
+        {% if messages %}
+            <ul class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
