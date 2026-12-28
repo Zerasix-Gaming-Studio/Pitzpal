@@ -5,7 +5,7 @@ name = "pypi"
 
 [packages]
 django = "==6.1.4"
-psycopg = {version = ">=3.1.8", extras = ["binary"]}
+psycopg = {version = ">=3.3.11", extras = ["binary"]}
 redis = ">=5.0"
 
 [dev-packages]
